@@ -1,0 +1,26 @@
+name: AdvancedTranslate
+version: 1.0.0
+main: com.advancedtranslate.AdvancedTranslatePlugin
+api-version: 1.16
+author: YourName
+description: A plugin that translates messages using Cerebras AI
+website: https://github.com/yourusername/AdvancedTranslate
+
+commands:
+  translate:
+    description: Toggle translation for yourself
+    usage: /translate [language]
+    permission: advancedtranslate.use
+  translateadmin:
+    description: Admin commands for translation
+    usage: /translateadmin <reload|toggle> [player]
+    permission: advancedtranslate.admin
+
+permissions:
+  advancedtranslate.use:
+    description: Allows players to use translation features
+    default: true
+  advancedtranslate.admin:
+    description: Allows admin control over translation
+    default: op
+
