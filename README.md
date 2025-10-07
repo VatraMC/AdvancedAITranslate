@@ -1,126 +1,130 @@
-# AdvancedTranslate Plugin
+# AdvancedTranslate (плагін для Minecraft)
 
-A Minecraft plugin that translates incoming chat messages using the Cerebras AI API. When enabled, you will see all other players' messages translated to your selected language in the format: `(Player Name) : (Translated Message)`, while your own messages are sent normally.
+Плагін для Minecraft, який перекладає вхідні повідомлення чату за допомогою API Cerebras AI. Коли переклад увімкнено, ви бачитимете повідомлення інших гравців перекладеними на обрану вами мову у форматі: `(Ім'я гравця) : (Перекладене повідомлення)`, тоді як ваші власні повідомлення надсилаються без змін.
 
-## Features
+## Можливості
 
-- **Real-time Translation**: Automatically translates chat messages using Cerebras AI
-- **Multiple Languages**: Supports 30+ languages including English, Ukrainian, Russian, Spanish, French, German, and more
-- **Auto Language Detection**: Automatically detects the source language of messages
-- **Per-Player Settings**: Each player can set their own translation language
-- **Admin Controls**: Administrators can manage translation settings for all players
-- **Configurable**: Fully configurable API settings and messages
+* **Переклад у реальному часі**: автоматично перекладає повідомлення чату через Cerebras AI
+* **Багатомовність**: підтримує 30+ мов, включаючи англійську, українську, російську, іспанську, французьку, німецьку та інші
+* **Автоматичне визначення мови**: автоматично визначає мову оригінального повідомлення
+* **Налаштування для кожного гравця**: кожен гравець може самостійно вибрати мову перекладу
+* **Адмін-контроль**: адміністратори можуть керувати налаштуваннями перекладу для гравців
+* **Гнучка конфігурація**: повністю налаштовувані API-параметри та повідомлення
 
-## Installation
+## Встановлення
 
-1. Download the plugin JAR file
-2. Place it in your server's `plugins` folder
-3. Start your server to generate the configuration file
-4. Edit `plugins/AdvancedTranslate/config.yml` and add your Cerebras API key
-5. Restart your server
+1. Завантажте JAR-файл плагіна
+2. Перемістіть його у папку `plugins` вашого сервера
+3. Запустіть сервер, щоб згенерувався файл конфігурації
+4. Відредагуйте `plugins/AdvancedTranslate/config.yml` і додайте свій API-ключ Cerebras
+5. Перезапустіть сервер
 
-## Configuration
+## Конфігурація
 
-### API Setup
+### Налаштування API
 
-1. Get your Cerebras API key from [Cerebras AI](https://cerebras.ai)
-2. Open `plugins/AdvancedTranslate/config.yml`
-3. Replace `YOUR_API_KEY_HERE` with your actual API key:
+1. Отримайте свій API-ключ на [Cerebras AI](https://cerebras.ai)
+2. Відкрийте `plugins/AdvancedTranslate/config.yml`
+3. Замініть `YOUR_API_KEY_HERE` на свій справжній API-ключ:
 
 ```yaml
 api:
   cerebras-key: "your_actual_api_key_here"
 ```
 
-### Supported Languages
+### Підтримувані мови
 
-The plugin supports the following languages:
-- english, ukrainian, russian, spanish, french, german
-- italian, portuguese, chinese, japanese, korean, arabic
-- hindi, dutch, swedish, norwegian, danish, finnish
-- polish, czech, hungarian, romanian, bulgarian, croatian
-- serbian, slovak, slovenian, estonian, latvian, lithuanian
+Плагін підтримує такі мови:
 
-## Commands
+* english, ukrainian, russian, spanish, french, german
+* italian, portuguese, chinese, japanese, korean, arabic
+* hindi, dutch, swedish, norwegian, danish, finnish
+* polish, czech, hungarian, romanian, bulgarian, croatian
+* serbian, slovak, slovenian, estonian, latvian, lithuanian
 
-### Player Commands
+## Команди
 
-- `/translate` - Toggle translation on/off
-- `/translate <language>` - Set translation language and enable translation
+### Команди гравців
 
-### Admin Commands
+* `/translate` — вмикає або вимикає переклад
+* `/translate <мова>` — задає мову перекладу та вмикає переклад
 
-- `/translateadmin reload` - Reload the configuration
-- `/translateadmin toggle <player>` - Toggle translation for a specific player
-- `/translateadmin setlanguage <player> <language>` - Set a player's translation language
+### Адмін-команди
 
-## Permissions
+* `/translateadmin reload` — перезавантажує конфігурацію
+* `/translateadmin toggle <гравець>` — вмикає/вимикає переклад для вказаного гравця
+* `/translateadmin setlanguage <гравець> <мова>` — задає мову перекладу для конкретного гравця
 
-- `advancedtranslate.use` - Allows players to use translation features (default: true)
-- `advancedtranslate.admin` - Allows admin control over translation (default: op)
+## Дозволи
 
-## Usage Examples
+* `advancedtranslate.use` — дозвіл на використання функцій перекладу (за замовчуванням: true)
+* `advancedtranslate.admin` — дозвіл на адмін-контроль (за замовчуванням: op)
 
-1. **Enable translation for English:**
+## Приклади використання
+
+1. **Увімкнути переклад англійською:**
+
    ```
    /translate english
    ```
 
-2. **Enable translation for Ukrainian:**
+2. **Увімкнути переклад українською:**
+
    ```
    /translate ukrainian
    ```
 
-3. **Toggle translation on/off:**
+3. **Увімкнути/вимкнути переклад:**
+
    ```
    /translate
    ```
 
-4. **Admin: Set a player's language:**
+4. **Адмін: задати мову гравцеві:**
+
    ```
    /translateadmin setlanguage PlayerName ukrainian
    ```
 
-## How It Works
+## Як це працює
 
-1. When any player sends a chat message, the plugin intercepts it
-2. The original message is sent to all players normally
-3. For each player who has translation enabled, the message is sent to the Cerebras AI API for translation
-4. The translated message is formatted as `(Player Name) : (Translated Message)` and sent only to that specific player
-5. Players without translation enabled see only the original message
+1. Коли будь-який гравець надсилає повідомлення в чат, плагін його перехоплює
+2. Оригінальне повідомлення надсилається всім гравцям без змін
+3. Для кожного гравця з увімкненим перекладом повідомлення надсилається до API Cerebras AI
+4. Перекладене повідомлення форматуються як `(Ім'я гравця) : (Перекладене повідомлення)` і відображається лише цьому гравцеві
+5. Гравці без перекладу бачать лише оригінал
 
-## Building from Source
+## Збірка з вихідного коду
 
-1. Clone this repository
-2. Run `mvn clean package`
-3. The compiled JAR will be in the `target` folder
+1. Клонуйте цей репозиторій
+2. Виконайте `mvn clean package`
+3. Скомпільований JAR-файл буде в папці `target`
 
-## Dependencies
+## Залежності
 
-- Spigot/Paper API 1.16.5+
-- OkHttp 4.12.0
-- Gson 2.10.1
+* Spigot/Paper API 1.16.5+
+* OkHttp 4.12.0
+* Gson 2.10.1
 
-## Troubleshooting
+## Вирішення проблем
 
-### Translation Not Working
+### Переклад не працює
 
-1. Check that your API key is correctly set in the configuration
-2. Ensure you have a valid internet connection
-3. Check the server console for error messages
-4. Verify that the Cerebras API is accessible
+1. Перевірте правильність API-ключа в конфігурації
+2. Переконайтеся, що є інтернет-з’єднання
+3. Перегляньте консоль сервера на наявність помилок
+4. Перевірте доступність Cerebras API
 
-### Performance Issues
+### Проблеми з продуктивністю
 
-- The plugin uses asynchronous processing to avoid blocking the main thread
-- Translation requests are cached to improve performance
-- Consider adjusting the `max-tokens` setting in the configuration for faster responses
+* Плагін використовує асинхронну обробку, щоб не блокувати основний потік
+* Переклади кешуються для підвищення швидкодії
+* Для швидшої відповіді можна змінити параметр `max-tokens` у конфігурації
 
-## License
+## Ліцензія
 
-This project is licensed under the MIT License.
+Цей проєкт ліцензовано за умовами ліцензії MIT.
 
-## Support
+## Підтримка
 
-For support and bug reports, please create an issue on the GitHub repository.
-
+Для підтримки або звітів про помилки створіть issue у репозиторії GitHub.
